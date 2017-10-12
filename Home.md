@@ -20,7 +20,7 @@ Omni Core is a fast, portable Omni Layer implementation that is based off the Bi
 
 ### Use Cases:
 
-- [Use the raw transaction API to create a Simple Send transaction](../Use-the-raw-transaction-API-to-create-a-Simple-Send-transaction)
+- [Use the raw transaction API to create a Simple Send transaction](Use-the-raw-transaction-API-to-create-a-Simple-Send-transaction)
 
 ## Frequently Asked Questions:
 
