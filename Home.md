@@ -4,7 +4,7 @@ The Omni Layer is a communications protocol that uses the Bitcoin block chain to
 
 Omni Core is a fast, portable Omni Layer implementation that is based off the Bitcoin Core codebase. This implementation requires no external dependencies extraneous to Bitcoin Core, and is native to the Bitcoin network just like other Bitcoin nodes. It currently supports a wallet mode and is seamlessly available on three platforms: Windows, Linux and Mac OS. Omni Layer extensions are exposed via the JSON-RPC interface. Development has been consolidated on the Omni Core product, and it is the reference client for the Omni Layer.
 
-## Guides and instructions:
+## Guides and Instructions:
 
 ### Setup:
 
@@ -17,3 +17,7 @@ Omni Core is a fast, portable Omni Layer implementation that is based off the Bi
 
 - [Omni Core configuration and startup options](../tree/master/src/omnicore/doc/configuration.md)
 - [Omni Core JSON-RPC API documentation](../tree/master/src/omnicore/doc/rpc-api.md)
+
+## Frequently Asked Questions:
+
+- Why do I need bitcoin to create Omni transactions?
