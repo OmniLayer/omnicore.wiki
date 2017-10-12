@@ -17,6 +17,9 @@ Omni Core is a fast, portable Omni Layer implementation that is based off the Bi
 
 - [Omni Core configuration and startup options](../tree/master/src/omnicore/doc/configuration.md)
 - [Omni Core JSON-RPC API documentation](../tree/master/src/omnicore/doc/rpc-api.md)
+
+### Use Cases:
+
 - [Use the raw transaction API to create a Simple Send transaction](../Use-the-raw-transaction-API-to-create-a-Simple-Send-transaction)
 
 ## Frequently Asked Questions:
