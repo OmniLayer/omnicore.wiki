@@ -24,4 +24,4 @@ Omni Core is a fast, portable Omni Layer implementation that is based off the Bi
 
 ## Frequently Asked Questions:
 
-- Why do I need bitcoin to create Omni transactions?
+- [Why do I need bitcoin to create Omni transactions?](Why-do-I-need-bitcoin-to-create-Omni-transactions%3F]
