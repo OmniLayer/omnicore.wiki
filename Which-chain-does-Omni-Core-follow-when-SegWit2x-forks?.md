@@ -1,0 +1,1 @@
+While the Omni protocol is blockchain agnostic, Omni Core uses Bitcoin Core 0.13.2 as underlying base and follows the chain that is considered valid by Bitcoin Core.
