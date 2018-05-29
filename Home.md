@@ -27,3 +27,5 @@ Omni Core is a fast, portable Omni Layer implementation that is based off the Bi
 - [Why do I need bitcoin to create Omni transactions?](Why-do-I-need-bitcoin-to-create-Omni-transactions%3F)
 - [Which chain does Omni Core follow when SegWit2x forks?](Which-chain-does-Omni-Core-follow-when-SegWit2x-forks%3F)
 - [I sent tokens to an incompatible wallet such as Coinbase or GDAX. Can you reverse the transaction?](I-sent-tokens-to-an-incompatible-wallet-such-as-Coinbase-or-GDAX.-Can-you-reverse-the-transaction%3F)
+- [Can I run multiple instances of Omni or Bitcoin Core?](Can-I-run-multiple-instances-of-Omni-or-Bitcoin-Core%3F)
+- [Is it possible to pay transaction fees from a different source?](Is-it-possible-to-pay-transaction-fees-from-a-different-source%3F)
