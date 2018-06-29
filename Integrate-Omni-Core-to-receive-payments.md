@@ -18,7 +18,7 @@ There is a [ZMQ interface](https://github.com/OmniLayer/omnicore/blob/master/doc
 
 ### Important: validate payments
 
-When checking transactions with [omni_gettransaction](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_gettransaction) it is necessary to confirm, whether the transaction is indeed valid, which is indicated by the `valid` field.
+When checking transactions with [omni_gettransaction](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_gettransaction) it is necessary to confirm, whether the transaction is indeed valid, which is indicated by the `valid` field. If a transaction is invalid, then there is an additional field `invalidreason`, which explicitly provides information about why the transaction is not considered valid, e.g. due to too low balance.
 
 It is also highly recommended to confirm the actual balance of an user with the balance related RPCs described above.
 
