@@ -22,6 +22,8 @@ When checking transactions with [omni_gettransaction](https://github.com/OmniLay
 
 It is also highly recommended to confirm the actual balance of an user with the balance related RPCs described above.
 
+![Result of retrieving information about an invalid transaction.](https://i.imgur.com/TLSX8AW.png)
+
 ### Block reorganizations
 
 Omni Layer transactions are depending on the order of transactions in blocks. In case of a block reorganization, the state can change. If this happens, previous information should be discarded and new information should be gathered. It is especially important to verify a user has enough balance, which can be done with the balance related RPCs as described above.
