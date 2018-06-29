@@ -12,9 +12,11 @@ There are three RPCs to check balances: [omni_getbalance](https://github.com/Omn
 
 With the [omni_gettransaction](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_gettransaction) RPC information about Omni Layer transactions can be retrieved. When a user sends tokens, it is usually done with a `Simple Send` transaction, which transfers tokens from the `sendingaddress` to the `referenceaddress`. An example output is given in the referenced documentation. **It is crucial to check, whether the transaction is valid!** This is indicated by the `valid` field.
 
+
+
 To list all Omni Layer transactions of a block, the [omni_listblocktransactions](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_listblocktransactions) RPC can be used. To list unconfirmed Omni Layer transactions, the RPC [omni_listpendingtransactions](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_listpendingtransactions) is available.
 
-There is a [ZMQ interface](https://github.com/OmniLayer/omnicore/blob/master/doc/zmq.md) to receive push notifications about new blocks. The configuration option [blocknotify](https://bitcointalk.org/index.php?topic=448565.0) may also be used to indicate, whether a new block was found.
+There is a [ZMQ interface](https://github.com/OmniLayer/omnicore/blob/master/doc/zmq.md) to receive push notifications about new blocks. The configuration option [blocknotify](https://bitcointalk.org/index.php?topic=448565.0) may also be used to indicate, whether a new block was found. To get information about the lenght of the chain, the RPCs `getblockcount` and `getbestblockhash` can be used.
 
 ### Important: validate payments
 
