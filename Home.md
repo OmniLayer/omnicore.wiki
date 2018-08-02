@@ -21,7 +21,7 @@ Omni Core is a fast, portable Omni Layer implementation that is based off the Bi
 ### Use Cases:
 
 - [Use the raw transaction API to create a Simple Send transaction](Use-the-raw-transaction-API-to-create-a-Simple-Send-transaction)
-- [Integrate Omni Core to receive payments](Integrate-Omni-Core-to-receive-payments)
+- [Platform Integration of Omni Core](Platform-Integration-of-Omni-Core)
 
 ## Frequently Asked Questions:
 
