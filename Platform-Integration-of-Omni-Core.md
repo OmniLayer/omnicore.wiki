@@ -13,7 +13,7 @@ In some environments, use of a different wallet software will be required/prefer
 * [Uniqueness and Asset Naming / Property ID](#uniqueness-and-asset-naming---property-id)
 * [Asset Balances/Ownership/UTXOs](#asset-balances-ownership-utxos)
 * [Client Versioning](#client-versioning)
-* [RPC-API](#rpc-api)
+* [JSON-RPC-API](#json-rpc-api)
 * [Transaction Structure and Network Fees](#transaction-structure-and-network-fees)
 * [Transaction Types](#transaction-types)
 * [Integrating Omni Core to receive payments](#integrating-omni-core-to-receive-payments-)
@@ -67,7 +67,7 @@ Because the Omni Protocol is governed by a set of rules, it is **Critically Impo
 
 As a safeguard, built into the client is automatic shutdown code which will cause older versioned clients to shutdown and prevent them from restarting when new consensus critical changes are activated. However this should not be relied upon by integrators as the method for notification for upgrade.
 
-## RPC-API
+## JSON-RPC-API
 Being built on Bitcoin Core means that Omni Core inherits all the native Bitcoin Core RPCs. In addition to these commands there is also a list of Omni Protocol Specific RPC calls. These are available by calling the ‘omnicore-cli help’ command and also [documented here](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md)
 
 ## Transaction Structure and Network Fees
