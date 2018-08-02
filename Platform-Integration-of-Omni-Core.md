@@ -5,6 +5,26 @@ The following article aims to provide a recommend guideline for the integration 
 
 In some environments, use of a different wallet software will be required/preferred. During these integrations a more advanced setup will require the use of Omni Core's raw transaction creation rpc calls instead of the inbuilt omni_send or omni_sendall rpc calls in order to allow proper interfacing with other wallet software. [Example documentation of using the raw transaction API to create a Simple Send transaction](https://github.com/OmniLayer/omnicore/wiki/Use-the-raw-transaction-API-to-create-a-Simple-Send-transaction)
 
+## Table of Contents
+* [Requirements:](#requirements-)
+* [Installation](#installation)
+* [Configuration and initial Launch](#configuration-and-initial-launch)
+* [What is Omni:](#what-is-omni-)
+* [Uniqueness and Asset Naming / Property ID:](#uniqueness-and-asset-naming---property-id-)
+* [Asset Balances/Ownership/UTXOs:](#asset-balances-ownership-utxos-)
+* [Client Versioning:](#client-versioning-)
+* [RPC-API](#rpc-api)
+* [Transaction Structure and Network Fees](#transaction-structure-and-network-fees)
+* [Transaction Types:](#transaction-types-)
+* [Integrating Omnicore to receive payments:](#integrating-omnicore-to-receive-payments-)
+  + [Generate receiving addresses](#generate-receiving-addresses)
+  + [Get information about incoming transactions](#get-information-about-incoming-transactions)
+  + [Important: Validating payments / Transaction validity](#important--validating-payments---transaction-validity)
+* [Block reorganizations](#block-reorganizations)
+* [Check token balances](#check-token-balances)
+* [Send or Sweep tokens](#send-or-sweep-tokens)
+* [Best Practices](#best-practices)
+
 ## Requirements: 
 It is expected that you have already downloaded and installed the Omni Core client. 
 Additionally it needs to be running and fully synced with the current blockchain before you can proceed with mainnet Integrations/operations. 
@@ -131,7 +151,7 @@ For processing withdrawals or sweeping funds to a central hot wallet, a specifie
 
 It is also possible to sweep all available tokens of from a sending address with the [omni_sendall](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_sendall) RPC, which is recommended, because it ensures no tokens are left behind and it saves fees due to it's slightly lower payload. **Note**: _Great care should be take to ensure that no ‘mix up’ occurs between your call of the omni_sendall vs omni_send when processing withdrawals. Just like Bitcoin transactions, once an Omni protocol transaction is broadcast and confirmed there is no ‘undo’ option. The only recovery mechanism is with the direct involvement of the recipient._ 
  
-Broadcasting any transaction will require an appropriate amount of bitcoins on the sending address to cover transaction fees (see the previous section on Transaction Structure and Network Fees for more details). In the event the address you are trying to send/sweep funds from does not have enough BTC to cover the network fees (RPC interface returns an error _Error with selected inputs for the send transaction_) you will need to ‘top it up’ and send some btc to it from an alternative address first.
+Broadcasting any transaction will require an appropriate amount of bitcoins on the sending address to cover transaction fees (see the previous section on [Transaction Structure and Network Fees](https://github.com/OmniLayer/omnicore/wiki/Platform-Integration-of-Omni-Core#transaction-structure-and-network-fees) for more details). In the event the address you are trying to send/sweep funds from does not have enough BTC to cover the network fees (RPC interface returns an error _Error with selected inputs for the send transaction_) you will need to ‘top it up’ and send some btc to it from an alternative address first.
 
 _Upcoming new feature in v0.3.1_: Starting with v0.3.1 there are will now be two new  funded calls: `omni_createfunded_send`  and `omni_createfunded_sweep` (documentation pending). Similar to the original calls these will still send/sweep from one address to another. However the added benefit is that you can now specify a fee address that additional btc can be taken/used from when the client creates the transaction, thus eliminating the need to ‘top up’ the original sending address before processing. Starting with the release of v0.3.1 this will be the recommended and preferred integration path.
 
