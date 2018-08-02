@@ -6,17 +6,17 @@ The following article aims to provide a recommend guideline for the integration 
 In some environments, use of a different wallet software will be required/preferred. During these integrations a more advanced setup will require the use of Omni Core's raw transaction creation rpc calls instead of the inbuilt omni_send or omni_sendall rpc calls in order to allow proper interfacing with other wallet software. [Example documentation of using the raw transaction API to create a Simple Send transaction](https://github.com/OmniLayer/omnicore/wiki/Use-the-raw-transaction-API-to-create-a-Simple-Send-transaction)
 
 ## Table of Contents
-* [Requirements:](#requirements-)
+* [Requirements](#requirements)
 * [Installation](#installation)
-* [Configuration and initial Launch](#configuration-and-initial-launch)
-* [What is Omni:](#what-is-omni-)
-* [Uniqueness and Asset Naming / Property ID:](#uniqueness-and-asset-naming---property-id-)
-* [Asset Balances/Ownership/UTXOs:](#asset-balances-ownership-utxos-)
-* [Client Versioning:](#client-versioning-)
+* [Configuration and initial launch](#configuration-and-initial-launch)
+* [What is Omni](#what-is-omni)
+* [Uniqueness and Asset Naming / Property ID](#uniqueness-and-asset-naming---property-id)
+* [Asset Balances/Ownership/UTXOs](#asset-balances-ownership-utxos)
+* [Client Versioning](#client-versioning)
 * [RPC-API](#rpc-api)
 * [Transaction Structure and Network Fees](#transaction-structure-and-network-fees)
-* [Transaction Types:](#transaction-types-)
-* [Integrating Omnicore to receive payments:](#integrating-omnicore-to-receive-payments-)
+* [Transaction Types](#transaction-types)
+* [Integrating Omni Core to receive payments](#integrating-omni-core-to-receive-payments-)
   + [Generate receiving addresses](#generate-receiving-addresses)
   + [Get information about incoming transactions](#get-information-about-incoming-transactions)
   + [Important: Validating payments / Transaction validity](#important--validating-payments---transaction-validity)
@@ -25,7 +25,7 @@ In some environments, use of a different wallet software will be required/prefer
 * [Send or Sweep tokens](#send-or-sweep-tokens)
 * [Best Practices](#best-practices)
 
-## Requirements: 
+## Requirements
 It is expected that you have already downloaded and installed the Omni Core client. 
 Additionally it needs to be running and fully synced with the current blockchain before you can proceed with mainnet Integrations/operations. 
 
@@ -34,7 +34,7 @@ _Note: The Omni Protocol is built on and uses the Bitcoin blockchain. As such, t
 ## Installation
 Please refer to the [current installation information in the project repo](https://github.com/OmniLayer/omnicore#installation)
 
-## Configuration and initial Launch
+## Configuration and initial launch
 Omni Core is based on Bitcoin Core and utilizes the same configuration setup: 
 * The default configuration directory defaults to `~/.bitcoin/` directory.
 * The default configuration file defaults to `bitcoin.conf`
@@ -53,16 +53,16 @@ For a full list of configuration and laucnh options please see this [wiki articl
 
 **Note:** during initial launch the client will have to synchronize the current Bitcoin blockchain. If you notice this taking an unusually amount of time you may want to add the command line option  `-dbcache=xxxx`  where xxxx = some number of megabytes less than your system RAN. The default option is 300 MB, however for systems with multiple gigabytes of ram (more than 3 GB) setting this to 2000 or higher can help increase initial sync speeds. This value should never exceed the system ram amount as it can cause stability issues.
 
-## What is Omni: 
+## What is Omni
 Omni is a platform for creating and trading custom digital assets and currencies. It is a software layer built on top of the most popular, most audited, most secure blockchain -- Bitcoin. Omni transactions are Bitcoin transactions that enable next-generation features on the Bitcoin Blockchain. Our reference implementation, Omni Core is an enhanced Bitcoin Core that provides all the features of Bitcoin as well as advanced Omni Layer features.
 
-## Uniqueness and Asset Naming / Property ID:
+## Uniqueness and Asset Naming / Property ID
 Within the Omni Protocol, anyone can create their own new digital asset at anytime. When the protocol was first developed we decided that the individual uniqueness of a token would be represented by the Property ID and not by the Asset Name. The Property ID is a uniquely generated integer which is automatically assigned to new assets at the time the asset creation transaction is confirmed on the blockchain. This unique Property ID cannot be requested or duplicated and is only assigned by the protocol itself. Any transfer of funds from one address to another will reference the Property ID of asset being transferred. When it comes to identifying a digital asset, **all integrators should check/verify using the Property ID**. Asset names are designed for easy recognition but should be treated as secondary to the Property ID. 
 
-## Asset Balances/Ownership/UTXOs:
+## Asset Balances/Ownership/UTXOs
 Unlike the Bitcoin network, balances on the Omni Protocol are not linked/tied to the specific bitcoin transactions that created them. The Omni Protocol treats all Asset Balances as a large state machine/ledger. Transactions that send/move asset balances are actually instructions that the protocol interprets and validates before updating the internal balance ledger respectively. In this way, all tokens are 100% owned/controlled by the address they are currently on. And only a transaction that is both valid on the Bitcoin network as well as validated by the Omni Protocol can affect a tokens balance.  UTXOs are not linked to Omni Protocol balances and can be used as needed. 
 
-## Client Versioning: 
+## Client Versioning
 Because the Omni Protocol is governed by a set of rules, it is **Critically Important** that all integrators are using the same rules. Omni Core is our reference client and is the ultimate truth when it comes to interpreting these rules.  We routinely release updates to the client, sometimes these updates are minor bug fixes to the RPC-API, other times there are critical consensus changes that will be activated at a later date. When critical consensus changes are released, It is crucial that all integrators update to the same version. We maintain an announcement/mailing list that all integrators should subscribe to:[https://omnifoundation.page.link/announcements](https://omnifoundation.page.link/announcements). It is used to inform users of the new client software when available. 
 
 As a safeguard, built into the client is automatic shutdown code which will cause older versioned clients to shutdown and prevent them from restarting when new consensus critical changes are activated. However this should not be relied upon by integrators as the method for notification for upgrade.
@@ -77,10 +77,10 @@ The average size of an Omni Protocol transaction with 1 input is around 256 byte
 
 Sites like [Bitcoin Fees](https://bitcoinfees.earn.com/) provide API information that can be periodically queried to determine appropriate current network fee rates. 
 
-## Transaction Types:
+## Transaction Types
 The most common type of transaction an integration is likely to see is a Simple Send (protocol type_int 0).  However in some cases it is likely that you may see other transaction types, Your setup should be able to identify the difference in types of transactions and know how to handle the ones relevant to your platform. The Omni Protocol [spec](https://github.com/OmniLayer/spec#field-transaction-type) (undergoing updates) can be referenced for a list of current transaction types.
 
-## Integrating Omnicore to receive payments: 
+## Integrating Omni Core to receive payments
 The generally accepted practice for integrating Omni Core involves:
 1. Generating deposit addresses for your users
 1. Monitoring those addresses for Valid incoming transactions/deposits and then crediting the corresponding balance to your internal database balance for the user.
