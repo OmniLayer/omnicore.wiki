@@ -16,6 +16,7 @@ In some environments, use of a different wallet software will be required/prefer
 * [JSON-RPC-API](#json-rpc-api)
 * [Transaction Structure and Network Fees](#transaction-structure-and-network-fees)
 * [Transaction Types](#transaction-types)
+  + [Frozen Tokens](#frozen-tokens)
 * [Integrating Omni Core to receive payments](#integrating-omni-core-to-receive-payments)
   + [Generate receiving addresses](#generate-receiving-addresses)
   + [Get information about incoming transactions](#get-information-about-incoming-transactions)
@@ -80,6 +81,9 @@ Sites like [Bitcoin Fees](https://bitcoinfees.earn.com/) provide API information
 ## Transaction Types
 The most common type of transaction an integration is likely to see is a Simple Send (protocol type_int 0).  However in some cases it is likely that you may see other transaction types, Your setup should be able to identify the difference in types of transactions and know how to handle the ones relevant to your platform. The Omni Protocol [spec](https://github.com/OmniLayer/spec#field-transaction-type) (undergoing updates) can be referenced for a list of current transaction types.
 
+### Frozen Tokens
+Special attention should be made to identify a token freeze transaction (protocol type_int 185). This special transaction allows the Issuer of a Managed Token to Freeze all of their Property Tokens on a specific address and prevent those tokens from being sent/moved. Any integration that supports a managed token (example: Tether US #31) should take care to monitor for this transaction type and if received immediately freeze and corresponding users account pending further contact from the Asset Issuer. 
+
 ## Integrating Omni Core to receive payments
 The generally accepted practice for integrating Omni Core involves:
 1. Generating deposit addresses for your users
@@ -122,6 +126,11 @@ Using the native bitcoin core `listreceivedbyaddress 1 true` you can get a list 
 * Option 2: If your platform only deals with a few specific Omni Assets you can use the omni_getallbalancesforid call to return a list of balance information for a specific property and check the returned list for any presence of you addresses. This has the benefit of only requiring 2 rpc calls instead of multiples
 
 _Upcoming new feature in v0.3.1_: In addition to previous calls, as of the next release you will be able to use `omni_getwalletaddressbalances` (documentation pending) . This call will return an array containing your wallet addresses and their token balances similar to the following. This can be used to determine which addresses need to be swept/consolidated from.
+
+**Note:** An address may have 3 different types of balances values when queries : `balance`, `reserved`, `frozen`. 
+* `balance`: the current available balance that can be used/transferred in any valid transaction
+* `reserved`: the current balance currently reserved/tied to an order on one of the Omni Protocol Decentralized Exchanges
+* `frozen`: the total balance held by this address that has been frozen by the token issuer. Frozen funds can not be moved/transferred until unfrozen by token issuer. 
 
 Proposed Example output:
 ```
