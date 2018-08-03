@@ -1,5 +1,5 @@
 # Omni Core Integration Guide 
-_Last Updated Aug 2 2018_
+_Last Updated Aug 3 2018_
 
 The following article aims to provide a recommend guideline for the integration of the Omni Core client into a platform for purposes of providing basic wallet functionality, balance information, transaction information, and/or transaction sending/receiving capabilities. 
 
