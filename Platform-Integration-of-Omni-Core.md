@@ -119,41 +119,17 @@ It is also highly recommended to confirm the actual balance of an user with the 
 Omni Layer transactions are depending on the order of transactions in blocks. In case of a block reorganization, the state can change. If this happens, previous information should be discarded and new information should be gathered. It is especially important to verify a user has enough balance, which can be done with the balance related RPCs as described below.
 
 ## Check token balances
-There are three RPCs to check balances: [omni_getbalance](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getbalance), [omni_getallbalancesforid](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getallbalancesforid) and [omni_getallbalancesforaddress](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getallbalancesforaddress). Because the global state of the Omni Layer depends on the order of transactions in blocks, **relying on unconfirmed balances should never be done.**
+There are five RPCs to check balances: [omni_getbalance](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getbalance), [omni_getallbalancesforid](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getallbalancesforid), [omni_getallbalancesforaddress](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getallbalancesforaddress), [omni_getwalletbalances](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getwalletbalances), and [omni_getwalletaddressbalances](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getwalletaddressbalances). Because the global state of the Omni Layer depends on the order of transactions in blocks, **relying on unconfirmed balances should never be done.**
 
 Using the native bitcoin core `listreceivedbyaddress 1 true` you can get a list of addresses in your wallet. There are a few options for generating the balances of your address
 * Option 1: Iterate through your list of addresses and call omni_getallbalancesforaddress <address>
 * Option 2: If your platform only deals with a few specific Omni Assets you can use the omni_getallbalancesforid call to return a list of balance information for a specific property and check the returned list for any presence of you addresses. This has the benefit of only requiring 2 rpc calls instead of multiples
-
-_Upcoming new feature in v0.3.1_: In addition to previous calls, as of the next release you will be able to use `omni_getwalletaddressbalances` (documentation pending) . This call will return an array containing your wallet addresses and their token balances similar to the following. This can be used to determine which addresses need to be swept/consolidated from.
+* Option 3: (**Preferred**) As of v0.3.1 there are native wallet balance rpc calls which will return either the total balance of all tokens in your wallet [omni_getwalletbalances](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getwalletbalances) or the balances per address [omni_getwalletaddressbalances](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getwalletaddressbalances). 
 
 **Note:** An address may have 3 different types of balances values when queries : `balance`, `reserved`, `frozen`. 
 * `balance`: the current available balance that can be used/transferred in any valid transaction
 * `reserved`: the current balance currently reserved/tied to an order on one of the Omni Protocol Decentralized Exchanges
 * `frozen`: the total balance held by this address that has been frozen by the token issuer. Frozen funds can not be moved/transferred until unfrozen by token issuer. 
-
-Proposed Example output:
-```
-[ {
-    address: 1myaddressxxxyyy...
-    balances: [ {
-      "propertyid": n,
-      "name": "name",
-      "balance": "n.nnnnnnnn",
-      "reserved": "n.nnnnnnnn",
-      "frozen": "n.nnnnnnnn"
-      }, 
-      {
-      "propertyid": n,
-      "name": "name",
-      "balance": "n.nnnnnnnn",
-      "reserved": "n.nnnnnnnn",
-      "frozen": "n.nnnnnnnn"
-      }
-    ]
-  }, { }, ..
-]
-```
 
 ## Send or Sweep tokens
 For processing withdrawals or sweeping funds to a central hot wallet, a specified amount of tokens can be sent with the [omni_send](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_send) RPC. Note: all token transfers with simple send require the specification of the assets unique Property ID. Please ensure you are specifying the correct asset Property ID when sending. 
@@ -162,7 +138,7 @@ It is also possible to sweep all available tokens of from a sending address with
  
 Broadcasting any transaction will require an appropriate amount of bitcoins on the sending address to cover transaction fees (see the previous section on [Transaction Structure and Network Fees](https://github.com/OmniLayer/omnicore/wiki/Platform-Integration-of-Omni-Core#transaction-structure-and-network-fees) for more details). In the event the address you are trying to send/sweep funds from does not have enough BTC to cover the network fees (RPC interface returns an error _Error with selected inputs for the send transaction_) you will need to ‘top it up’ and send some btc to it from an alternative address first.
 
-_Upcoming new feature in v0.3.1_: Starting with v0.3.1 there are will now be two new  funded calls: `omni_createfunded_send`  and `omni_createfunded_sweep` (documentation pending). Similar to the original calls these will still send/sweep from one address to another. However the added benefit is that you can now specify a fee address that additional btc can be taken/used from when the client creates the transaction, thus eliminating the need to ‘top up’ the original sending address before processing. Starting with the release of v0.3.1 this will be the recommended and preferred integration path.
+Starting with v0.3.1 there are now two new funded calls: [omni_funded_send](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_funded_send) and [omni_funded_sendall](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_funded_sendall). Similar to the original calls these will still send/sweep from one address to another. However the added benefit is that you can now specify a fee address that additional btc can be taken/used from when the client creates the transaction, thus eliminating the need to ‘top up’ the original sending address before processing. As of v0.3.1 this is the recommended and preferred integration path.
 
 ## Best Practices
 
