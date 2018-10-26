@@ -12,3 +12,7 @@ To create, sign and broadcast funded transactions, in a similar fashion like `om
 
 - [omni_funded_send](https://github.com/OmniLayer/omnicore/blob/develop/src/omnicore/doc/rpc-api.md#omni_funded_send)
 - [omni_funded_sendall](https://github.com/OmniLayer/omnicore/blob/develop/src/omnicore/doc/rpc-api.md#omni_funded_sendall)
+
+Please also see this introductional post about transaction funding:
+
+- https://medium.com/omnilayer/introducing-funded-omni-layer-transactions-or-how-exchanges-can-save-money-f3f04161a6af
