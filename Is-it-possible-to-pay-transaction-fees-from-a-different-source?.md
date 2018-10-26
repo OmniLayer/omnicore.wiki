@@ -15,4 +15,4 @@ To create, sign and broadcast funded transactions, in a similar fashion like `om
 
 Please also see this introductional post about transaction funding:
 
-- https://medium.com/omnilayer/introducing-funded-omni-layer-transactions-or-how-exchanges-can-save-money-f3f04161a6af
+- [Medium: Introducing funded Omni Layer transactions or “how exchanges can save money”](https://medium.com/omnilayer/introducing-funded-omni-layer-transactions-or-how-exchanges-can-save-money-f3f04161a6af)
