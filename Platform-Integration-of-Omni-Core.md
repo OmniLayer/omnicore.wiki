@@ -28,9 +28,9 @@ In some environments, use of a different wallet software will be required/prefer
 
 ## Requirements
 It is expected that you have already downloaded and installed the Omni Core client. 
-Additionally it needs to be running and fully synced with the current blockchain before you can proceed with mainnet Integrations/operations. 
+Additionally it needs to be running and fully synced with the current blockchain before you can proceed with Mainnet Integrations/operations. 
 
-_Note: The Omni Protocol is built on and uses the Bitcoin blockchain. As such, the Omni Core client is built over the Bitcoin Core codebase and running Omni Core requires adequate space for the Bitcoin blockchain._
+_Note: The Omni Protocol is built on and uses the Bitcoin blockchain. As such, the Omni Core client is built over the Bitcoin Core code base and running Omni Core requires adequate space for the Bitcoin blockchain._
 
 ## Installation
 Please refer to the [current installation information in the project repo](https://github.com/OmniLayer/omnicore#installation)
@@ -40,7 +40,7 @@ Omni Core is based on Bitcoin Core and utilizes the same configuration setup:
 * The default configuration directory defaults to `~/.bitcoin/` directory.
 * The default configuration file defaults to `bitcoin.conf`
 
-While most normal bitcoin core config options can be utilized there are a few critical pieces integrators will need to enable, including txindex and server options. 
+While most normal bitcoin core config options can be utilized there are a few critical pieces integrators will need to enable, including `txindex` and `server` options. 
 
 A sample config shown below:
 ```
@@ -50,9 +50,11 @@ txindex=1
 rpcuser=<unique username>
 rpcpassword=<unique password>
 ```
-For a full list of configuration and laucnh options please see this [wiki article.](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/configuration.md) 
+For a full list of configuration and launch options please see this [wiki article.](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/configuration.md) 
 
 **Note:** during initial launch the client will have to synchronize the current Bitcoin blockchain. If you notice this taking an unusually amount of time you may want to add the command line option  `-dbcache=xxxx`  where xxxx = some number of megabytes less than your system RAN. The default option is 300 MB, however for systems with multiple gigabytes of ram (more than 3 GB) setting this to 2000 or higher can help increase initial sync speeds. This value should never exceed the system ram amount as it can cause stability issues.
+
+**Note:** Larger integrations which perform an excessive number of transactions from a Hot wallet may want to disable the feature which spends unconfirmed change transactions: `spendzeroconfchange=0` . This feature can cause transaction delays or issues on the larger platforms when the outbound transaction volume is consistent and substantial. 
 
 ## What is Omni
 Omni is a platform for creating and trading custom digital assets and currencies. It is a software layer built on top of the most popular, most audited, most secure blockchain -- Bitcoin. Omni transactions are Bitcoin transactions that enable next-generation features on the Bitcoin Blockchain. Our reference implementation, Omni Core is an enhanced Bitcoin Core that provides all the features of Bitcoin as well as advanced Omni Layer features.
@@ -136,9 +138,9 @@ For processing withdrawals or sweeping funds to a central hot wallet, a specifie
 
 It is also possible to sweep all available tokens of from a sending address with the [omni_sendall](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_sendall) RPC, which is recommended, because it ensures no tokens are left behind and it saves fees due to it's slightly lower payload. **Note**: _Great care should be take to ensure that no ‘mix up’ occurs between your call of the omni_sendall vs omni_send when processing withdrawals. Just like Bitcoin transactions, once an Omni protocol transaction is broadcast and confirmed there is no ‘undo’ option. The only recovery mechanism is with the direct involvement of the recipient._ 
  
-Broadcasting any transaction will require an appropriate amount of bitcoins on the sending address to cover transaction fees (see the previous section on [Transaction Structure and Network Fees](https://github.com/OmniLayer/omnicore/wiki/Platform-Integration-of-Omni-Core#transaction-structure-and-network-fees) for more details). In the event the address you are trying to send/sweep funds from does not have enough BTC to cover the network fees (RPC interface returns an error _Error with selected inputs for the send transaction_) you will need to ‘top it up’ and send some btc to it from an alternative address first.
+Broadcasting any transaction will require an appropriate amount of bitcoins on the sending address to cover transaction fees (see the previous section on [Transaction Structure and Network Fees](https://github.com/OmniLayer/omnicore/wiki/Platform-Integration-of-Omni-Core#transaction-structure-and-network-fees) for more details). In the event the address you are trying to send/sweep funds from does not have enough BTC to cover the network fees (RPC interface returns an error _Error with selected inputs for the send transaction_) you will need to ‘top it up’ and send some BTC to it from an alternative address first.
 
-Starting with v0.3.1 there are now two new funded calls: [omni_funded_send](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_funded_send) and [omni_funded_sendall](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_funded_sendall). Similar to the original calls these will still send/sweep from one address to another. However the added benefit is that you can now specify a fee address that additional btc can be taken/used from when the client creates the transaction, thus eliminating the need to ‘top up’ the original sending address before processing. As of v0.3.1 this is the recommended and preferred integration path.
+Starting with v0.3.1 there are now two new funded calls: [omni_funded_send](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_funded_send) and [omni_funded_sendall](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_funded_sendall). Similar to the original calls these will still send/sweep from one address to another. However the added benefit is that you can now specify a fee address that additional BTC can be taken/used from when the client creates the transaction, thus eliminating the need to ‘top up’ the original sending address before processing. As of v0.3.1 this is the recommended and preferred integration path.
 
 ## Best Practices
 
