@@ -6,13 +6,14 @@ To avoid facing these risks, Omni Core automatically shuts down, when a consensu
 
 https://github.com/OmniLayer/omnicore/releases
 
-Any _Consensus Breaking Upgrades_ are announced through the following Official Channels: 
+Any _consensus breaking upgrades_ are announced through the following official channels:
+
 *  **The Omni Layer blog:** https://blog.omni.foundation/
 *  **Twitter:** https://twitter.com/Omni_Layer
 *  **Reddit:** https://www.reddit.com/r/omni
 *  **Our Announcements Mailing list:** https://omnifoundation.page.link/announcements
 
-When using Omni Core Qt, an alert box is shown in the client at least two weeks prior an activation.
+When using Omni Core Qt, an alert box is also shown in the client at least two weeks prior an activation.
 
 ---
 
