@@ -10,9 +10,18 @@ Consensus breaking upgrades are announced on the Omni Layer blog:
 
 https://blog.omni.foundation/
 
+On our official Twitter channel:
+
+https://twitter.com/Omni_Layer
+
+On Reddit:
+
+https://www.reddit.com/r/omni
+
+And through our announcements mailing list. 
+
 When using Omni Core Qt, an alert box is shown in the client at least two weeks prior an activation.
 
 ---
 
 _Please note, the following is not safe to run: For testing purposes or mission critical restarts, Omni Core can be started with `-overrideforcedshutdown` configuration option to enforce a start, even if the node does not support the new and unknown consensus rules. However the data returned by the client in this state is no longer guaranteed to be accurate/valid and should not be relied upon._
-
