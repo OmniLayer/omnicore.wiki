@@ -8,5 +8,5 @@ https://github.com/OmniLayer/omnicore/releases
 
 ---
 
-Please note, the following is **not safe to run**: For testing purposes or mission critical restarts, Omni Core can be started with `-overrideforcedshutdown` configuration option to enforce a start even if the node does not support new and unknown consensus rules.
+_Please note, the following is not safe to run: For testing purposes or mission critical restarts, Omni Core can be started with `-overrideforcedshutdown` configuration option to enforce a start even if the node does not support new and unknown consensus rules._
 
