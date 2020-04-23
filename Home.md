@@ -32,3 +32,4 @@ Omni Core is a fast, portable Omni Layer implementation that is based off the Bi
 - [Can I run multiple instances of Omni or Bitcoin Core?](Can-I-run-multiple-instances-of-Omni-or-Bitcoin-Core%3F)
 - [Is it possible to pay transaction fees from a different source?](Is-it-possible-to-pay-transaction-fees-from-a-different-source%3F)
 - [Why are there multiple tokens with similar names, e.g. TetherUS?](Why-are-there-multiple-tokens-with-similar-names,-e.g.-TetherUS%3F)
+- [Help, my node shut down due to unsupported feature activation?](Help,-my-node-shut-down-due-to-unsupported-feature-activation%3F)
