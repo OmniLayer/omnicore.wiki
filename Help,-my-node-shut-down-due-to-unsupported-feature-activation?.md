@@ -1,4 +1,4 @@
-Over time the Omni Layer protocol evolves and new features are added. Old nodes may not be able to interpret new features, which results different consensus states between old and new nodes. Balances and other information may be different.
+Over time the Omni Layer protocol evolves and new features are added. Old nodes may not be able to interpret new features, which results in different consensus states between old and new nodes. Balances and other information may be different.
 
 Old nodes, which are out of consensus, may be tricked into accepting invalid payments or other scams.
 
@@ -14,5 +14,5 @@ When using Omni Core Qt, an alert box is shown in the client at least two weeks 
 
 ---
 
-_Please note, the following is not safe to run: For testing purposes or mission critical restarts, Omni Core can be started with `-overrideforcedshutdown` configuration option to enforce a start, even if the node does not support the new and unknown consensus rules._
+_Please note, the following is not safe to run: For testing purposes or mission critical restarts, Omni Core can be started with `-overrideforcedshutdown` configuration option to enforce a start, even if the node does not support the new and unknown consensus rules. However the data returned by the client in this state is no longer guaranteed to be accurate/valid and should not be relied upon_
 
