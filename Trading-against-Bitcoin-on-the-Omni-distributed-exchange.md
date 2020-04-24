@@ -2,7 +2,7 @@ This guide provides some simple instructions on how to interact with the Bitcoin
 
 General prerequisite: A fully synchronized Omni Core Client v0.8+, an address holding bitcoins and some basic knowledge of using the command line interface of Omni Core. For selling tokens, you also need need the tokens you wish to post for sale on the address holding the bitcoins.
 
-**Table Of Contents:**
+### Table of contents:
 
 * Selling
   * [Posting a new sell offer](#selling-posting-a-new-sell-offer)
@@ -19,10 +19,10 @@ General prerequisite: A fully synchronized Omni Core Client v0.8+, an address ho
 
 In order to create a new sell offer you need to use the command [omni_senddexsell](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_senddexsell), which can be used to place, update or cancel a sell offer on the distributed exchange.
 
-`omni_senddexsell "fromaddress" propertyidforsale "amountforsale" "amountdesired" paymentwindow "minacceptfee" action`
-
 For example this command:
- * `$ omnicore-cli "omni_senddexsell" "123sellerswalletaddress45689abc" 1 "10" "0.75" 25 "0.00005" 1`
+```
+$ omnicore-cli "omni_senddexsell" "123sellerswalletaddress45689abc" 1 "10" "0.75" 25 "0.00005" 1
+```
 
 Will create a new sell offer:
  * From the address `123sellerswalletaddress45689abc` 
@@ -41,8 +41,10 @@ Just like posting a new sale, the same command is also be used to 'update' an ex
 
 Simply replace the action = `1` with action = `2` and send the new transaction with the new details.
 
-For Example this command:
- * `$ omnicore-cli "omni_senddexsell" "123sellerswalletaddress45689abc" 1 "5" "0.5" 25 "0.00005" 2`
+For example this command:
+```
+$ omnicore-cli "omni_senddexsell" "123sellerswalletaddress45689abc" 1 "5" "0.5" 25 "0.00005" 2
+```
 
 Will update our previous sell offer:
  * From the address `123sellerswalletaddress45689abc` 
@@ -62,8 +64,10 @@ Just like posting a new sale, the same command is also be used to 'cancel' an ex
 
 To cancel an offer, simply replace the action = `1` with action = `3` and use the same token ID to explicitly specify the offer to cancel. The fields amount for sale, amount of bitcoins desired, payment window and minimum miner fee are irrelevant and can be set to `0`.
 
-For Example this command:
- * `$ omnicore-cli "omni_senddexsell" "123sellerswalletaddress45689abc" 1 "0" "0" 25 "0.00005" 3`
+For example this command:
+```
+$ omnicore-cli "omni_senddexsell" "123sellerswalletaddress45689abc" 1 "0" "0" 25 "0.00005" 3
+```
 
 Will cancel our previous sell offer:
  * From the address `123sellerswalletaddress45689abc` 
@@ -78,8 +82,7 @@ Will cancel our previous sell offer:
 
 You can view the complete list of available offers using the [omni_getactivedexsells](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_getactivedexsells) command. 
 
-For Example: 
-
+For example: 
 ```
 $ omnicore-cli "omni_getactivedexsells"
 [
@@ -145,8 +148,10 @@ Purpose: The accept transaction, when confirmed on the blockchain, is validated 
 
 If the seller does, then those tokens are reserved for the buyer for a period equal to the `"timelimit"` as specified by the sell offer. This time limit refers to the number of blocks in which the final payment must be received for the reserved funds to be released and transferred to the buyer.
 
-For Example this command:
- * `$ omnicore-cli "omni_senddexaccept" "123buyerswalletaddress45689abc1" "123sellerswalletaddress45689abc" 1 "3.0"`
+For example this command:
+```
+$ omnicore-cli "omni_senddexaccept" "123buyerswalletaddress45689abc1" "123sellerswalletaddress45689abc" 1 "3.0"
+```
 
 Will:
  * Reserve for purchase for the address `123buyerswalletaddress45689abc1` 
@@ -190,8 +195,10 @@ Once your accept transaction has been confirmed and you see the amount of tokens
 
 **IMPORTANT** Final payment MUST BE SENT USING THE `omni_senddexpay` command as sending payment from any other non Omni Layer supporting wallet or interface could result in a complete loss of funds. 
 
-For example: 
- * `$ omnicore-cli "omni_senddexsell" "123buyerswalletaddress45689abc1" "123sellerswalletaddress45689abc" 1 "0.3"`
+For example:
+```
+$ omnicore-cli "omni_senddexsell" "123buyerswalletaddress45689abc1" "123sellerswalletaddress45689abc" 1 "0.3"
+```
 
 Will send a payment of `"0.3"` bitcoins, for the token #`1` that the seller `"123sellerswalletaddress45689abc"` currently has reserved for the buyer `"123buyerswalletaddress45689abc1"`
 
