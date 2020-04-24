@@ -17,7 +17,7 @@ General prerequisite: A fully synchronized Omni Core Client v0.8+, an address ho
 
 ### Selling: Posting a new sell offer
 
-In order to create a new sell offer you need to use the command [omni_senddexsell](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_senddexsell), which can be used to place, update or cancel a sell offer on the distributed exchange.
+In order to create a new sell offer you need to use the command [omni_senddexsell](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_senddexsell), which can be used to place, update or cancel a sell offer on the distributed exchange. Any token can be traded against Bitcoin and the distributed exchange is not limited to trading of Omni or Test Omni.
 
 For example this command:
 ```
