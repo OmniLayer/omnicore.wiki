@@ -186,6 +186,8 @@ $ omnicore-cli "omni_getactivedexsells" "123sellerswalletaddress45689abc"
   }
 ```
 
+**Note:** If after your transaction confirms you *do not see* an entry in the `accepts` field for your address then it means your accept transaction was not valid. Most likely this happened because the seller no longer had enough tokens remaining for sale that were unreserved. You can view the exact details using `omni_gettransaction <your original accept transaction id/hash>`
+
 ### Buying: Paying for an offer
 
 **Note:** It is highly recommend that a buyer only attempt to send the payment when there is a large number of blocks remaining for the payment to be accepted. 
