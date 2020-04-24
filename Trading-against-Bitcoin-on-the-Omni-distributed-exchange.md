@@ -1,8 +1,8 @@
 This guide provides some simple instructions on how to interact with the Bitcoin markets on the distributed exchange of the Omni Layer protocol. 
 
-General prerequisite: A fully synchronized Omni Core Client v0.8+, an address holding bitcoins and some basic knowledge of using the command line interface of Omni Core.
+General prerequisite: A fully synchronized Omni Core Client v0.8+, an address holding bitcoins and some basic knowledge of using the command line interface of Omni Core. For selling tokens, you also need need the tokens you wish to post for sale on the address holding the bitcoins.
 
-Table Of Contents:
+**Table Of Contents:**
 
 * Selling
   * [Posting a new sell offer](#selling-posting-a-new-sell-offer)
@@ -16,8 +16,6 @@ Table Of Contents:
 
 
 ### Selling: Posting a new sell offer
-
-Additional prerequisite: On the address holding Bitcoin you also need the tokens you wish to post for sale.
 
 In order to create a new sell offer you need to use the command [omni_senddexsell](https://github.com/OmniLayer/omnicore/blob/master/src/omnicore/doc/rpc-api.md#omni_senddexsell), which can be used to place, update or cancel a sell offer on the distributed exchange.
 
