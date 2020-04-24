@@ -1,6 +1,6 @@
 This guide provides some simple instructions on how to interact with the Bitcoin markets on the distributed exchange of the Omni Layer protocol. 
 
-General prerequisite: A fully synchronized Omni Core Client v0.8+, an address holding bitcoins and some basic knowledge of using the command line interface of Omni Core. For selling tokens, you also need need the tokens you wish to post for sale on the address holding the bitcoins.
+Prerequisites: A fully synchronized Omni Core Client v0.8+, an address holding bitcoins and some basic knowledge of using the command line interface of Omni Core. For selling tokens, you also need the tokens you wish to post for sale on the address holding the bitcoins.
 
 ### Table of contents:
 
